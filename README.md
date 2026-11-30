@@ -7,12 +7,13 @@ pour consulter les inscriptions et les exporter en **Excel**, **PDF** ou **CSV**
 
 ## Fonctionnalités
 
-**Formulaire visiteur (`/`)** — pensé pour le téléphone : le visiteur scanne le QR code et arrive directement dessus.
-- Une seule page, design sobre (fond sombre, une seule couleur d'accent : orange), animations discrètes.
-- Champs : Nom, Prénoms, Pays d'origine (recherche avec autocomplétion), Secteur d'activité (liste + « Autre » libre), Fonction, E-mail, Téléphone.
-- Validation immédiate, écran de confirmation avec une référence (`CIV-0001`…).
-- Un e-mail déjà enregistré n'est pas dupliqué.
-- Si la connexion tombe au moment de l'envoi, l'inscription est gardée sur le téléphone et renvoyée automatiquement.
+**Formulaire visiteur (`/`)** — le visiteur scanne le QR code et arrive directement dessus.
+- Design blanc, épuré, une seule couleur d'accent (orange), **une question par écran** à la manière de Typeform.
+- Écran d'accueil → 7 questions (Nom, Prénoms, Pays d'origine, Secteur d'activité, Fonction, E-mail, Téléphone) → écran de remerciement avec une référence (`CIV-0001`…).
+- Barre de progression, transitions verticales, touche **Entrée** pour valider, lettres **A, B, C…** pour choisir un secteur, flèches ↑ ↓ pour naviguer.
+- Pays : recherche instantanée (accents facultatifs) ; secteur : liste de choix + « Autre » libre ; la question suivante s'affiche automatiquement après un choix.
+- La question du pays salue le visiteur par son prénom.
+- Un e-mail déjà enregistré n'est pas dupliqué ; si la connexion tombe, l'inscription est gardée sur le téléphone et renvoyée automatiquement.
 
 **Espace admin (`/admin`)**
 - Connexion par mot de passe (session de 12 h).

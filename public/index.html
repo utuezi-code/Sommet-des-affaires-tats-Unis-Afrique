@@ -5,107 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Stand Côte d'Ivoire · Enregistrement</title>
   <meta name="description" content="Enregistrement des visiteurs du stand de la Côte d'Ivoire — Sommet des affaires États-Unis / Afrique, Île Maurice, 06–09 décembre 2026." />
-  <meta name="theme-color" content="#0b0c10" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%23F77F00'/%3E%3Crect x='1' width='1' height='2' fill='%23fff'/%3E%3Crect x='2' width='1' height='2' fill='%23009E60'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
-  <main class="page">
-    <header class="head">
-      <div class="brand">
-        <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span>Côte d'Ivoire</span>
-      </div>
-      <h1>Enregistrement visiteur</h1>
-      <p class="sub">Sommet des affaires États-Unis / Afrique<br />Île Maurice · 06–09 décembre 2026</p>
-    </header>
+  <header class="brand">
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span>Côte d'Ivoire</span>
+  </header>
 
-    <section class="card" id="card">
-      <form id="form" novalidate autocomplete="on">
-        <!-- honeypot anti-robot -->
-        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+  <form id="form" class="deck" novalidate autocomplete="on">
+    <!-- honeypot anti-robot -->
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
 
-        <div class="row">
-          <div class="field">
-            <input id="nom" name="nom" required placeholder=" " autocomplete="family-name" maxlength="80" />
-            <label for="nom">Nom</label>
-            <em class="err"></em>
-          </div>
-          <div class="field">
-            <input id="prenoms" name="prenoms" required placeholder=" " autocomplete="given-name" maxlength="120" />
-            <label for="prenoms">Prénoms</label>
-            <em class="err"></em>
-          </div>
+    <!-- 0 · Bienvenue -->
+    <section class="slide" data-key="welcome">
+      <div class="q center">
+        <p class="kicker">Sommet des affaires États-Unis / Afrique</p>
+        <h1>Bienvenue sur le stand de la Côte d'Ivoire</h1>
+        <p class="lead">Île Maurice · 06–09 décembre 2026<br />Laissez-nous vos coordonnées pour rester en contact.</p>
+        <div class="ok-row center">
+          <button type="button" class="btn" data-next>Commencer</button>
+          <span class="enter">appuyez sur <b>Entrée ↵</b></span>
         </div>
-
-        <div class="field combo">
-          <input id="pays" name="pays" required placeholder=" " autocomplete="off" maxlength="80"
-                 role="combobox" aria-expanded="false" aria-controls="paysList" aria-autocomplete="list" />
-          <label for="pays">Pays d'origine</label>
-          <ul class="combo-list" id="paysList" role="listbox"></ul>
-          <em class="err"></em>
-        </div>
-
-        <div class="field select">
-          <select id="secteur" name="secteur" required>
-            <option value="" selected disabled hidden></option>
-          </select>
-          <label for="secteur">Secteur d'activité</label>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          <em class="err"></em>
-        </div>
-
-        <div class="field" id="otherWrap" hidden>
-          <input id="secteurAutre" placeholder=" " maxlength="100" />
-          <label for="secteurAutre">Précisez votre secteur</label>
-          <em class="err"></em>
-        </div>
-
-        <div class="field">
-          <input id="fonction" name="fonction" required placeholder=" " autocomplete="organization-title" maxlength="120" />
-          <label for="fonction">Fonction</label>
-          <em class="err"></em>
-        </div>
-
-        <div class="field">
-          <input id="email" name="email" type="email" required placeholder=" " autocomplete="email" inputmode="email" maxlength="160" />
-          <label for="email">E-mail</label>
-          <em class="err"></em>
-        </div>
-
-        <div class="field">
-          <input id="tel" name="tel" type="tel" required placeholder=" " autocomplete="tel" inputmode="tel" maxlength="22" />
-          <label for="tel">Téléphone (avec indicatif)</label>
-          <em class="err"></em>
-        </div>
-
-        <button type="submit" class="btn" id="submitBtn">
-          <span class="lbl">Valider mon inscription</span>
-          <span class="spinner" aria-hidden="true"></span>
-        </button>
-        <p class="form-msg" id="formMsg" role="alert"></p>
-        <p class="privacy">Vos données sont utilisées uniquement par la délégation ivoirienne dans le cadre du sommet.</p>
-      </form>
-
-      <div class="success" id="success" hidden>
-        <div class="check">
-          <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
-        </div>
-        <h2 id="okTitle">Merci&nbsp;!</h2>
-        <p class="muted" id="okText">Votre enregistrement est confirmé.</p>
-        <div class="ref">
-          <small>Votre référence</small>
-          <b id="okRef">CIV-0000</b>
-        </div>
-        <button class="btn ghost" id="againBtn">Nouvelle inscription</button>
+        <p class="time">Environ 1 minute</p>
       </div>
     </section>
-  </main>
+
+    <!-- 1 · Nom -->
+    <section class="slide" data-key="nom">
+      <div class="q">
+        <label class="title" for="nom"><span class="num">1<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Quel est votre nom&nbsp;?</label>
+        <input class="answer" id="nom" name="nom" placeholder="Saisissez votre réponse ici…" autocomplete="family-name" maxlength="80" />
+        <p class="err" role="alert"></p>
+        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+      </div>
+    </section>
+
+    <!-- 2 · Prénoms -->
+    <section class="slide" data-key="prenoms">
+      <div class="q">
+        <label class="title" for="prenoms"><span class="num">2<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Et vos prénoms&nbsp;?</label>
+        <input class="answer" id="prenoms" name="prenoms" placeholder="Saisissez votre réponse ici…" autocomplete="given-name" maxlength="120" />
+        <p class="err" role="alert"></p>
+        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+      </div>
+    </section>
+
+    <!-- 3 · Pays -->
+    <section class="slide" data-key="pays">
+      <div class="q">
+        <label class="title" for="pays"><span class="num">3<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><span class="hello"></span>Quel est votre pays d'origine&nbsp;?</span></label>
+        <input class="answer" id="pays" name="pays" placeholder="Tapez pour rechercher…" autocomplete="off" maxlength="80"
+               role="combobox" aria-expanded="true" aria-controls="paysList" aria-autocomplete="list" />
+        <ul class="choices country" id="paysList" role="listbox"></ul>
+        <p class="err" role="alert"></p>
+        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+      </div>
+    </section>
+
+    <!-- 4 · Secteur -->
+    <section class="slide" data-key="secteur">
+      <div class="q">
+        <p class="title" id="secLbl"><span class="num">4<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Votre secteur d'activité&nbsp;?</p>
+        <p class="help">Choisissez une option</p>
+        <div class="choices letters" id="sectors" role="radiogroup" aria-labelledby="secLbl"></div>
+        <input class="answer small" id="secteurAutre" placeholder="Précisez votre secteur…" maxlength="100" hidden />
+        <p class="err" role="alert"></p>
+        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button></div>
+      </div>
+    </section>
+
+    <!-- 5 · Fonction -->
+    <section class="slide" data-key="fonction">
+      <div class="q">
+        <label class="title" for="fonction"><span class="num">5<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Quelle est votre fonction&nbsp;?</label>
+        <p class="help">Par exemple : Directeur général, Chargée d'investissements…</p>
+        <input class="answer" id="fonction" name="fonction" placeholder="Saisissez votre réponse ici…" autocomplete="organization-title" maxlength="120" />
+        <p class="err" role="alert"></p>
+        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+      </div>
+    </section>
+
+    <!-- 6 · E-mail -->
+    <section class="slide" data-key="email">
+      <div class="q">
+        <label class="title" for="email"><span class="num">6<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Votre adresse e-mail&nbsp;?</label>
+        <input class="answer" id="email" name="email" type="email" inputmode="email" placeholder="nom@exemple.com" autocomplete="email" maxlength="160" />
+        <p class="err" role="alert"></p>
+        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+      </div>
+    </section>
+
+    <!-- 7 · Téléphone -->
+    <section class="slide" data-key="tel">
+      <div class="q">
+        <label class="title" for="tel"><span class="num">7<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Et votre numéro de téléphone&nbsp;?</label>
+        <p class="help">Avec l'indicatif du pays, par exemple +230 5 123 4567</p>
+        <input class="answer" id="tel" name="tel" type="tel" inputmode="tel" placeholder="+…" autocomplete="tel" maxlength="22" />
+        <p class="err" role="alert"></p>
+        <div class="ok-row">
+          <button type="submit" class="btn" id="submitBtn"><span class="lbl">Envoyer</span><span class="spinner" aria-hidden="true"></span></button>
+          <span class="enter">appuyez sur <b>Entrée ↵</b></span>
+        </div>
+        <p class="privacy">Vos données sont utilisées uniquement par la délégation ivoirienne dans le cadre du sommet.</p>
+      </div>
+    </section>
+
+    <!-- Merci -->
+    <section class="slide" data-key="done">
+      <div class="q center">
+        <div class="check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <h1 id="okTitle">Merci&nbsp;!</h1>
+        <p class="lead" id="okText">Votre inscription est confirmée.</p>
+        <div class="ref" id="okRefBox"><small>Votre référence</small><b id="okRef"></b></div>
+        <button type="button" class="link" id="againBtn">Nouvelle inscription</button>
+      </div>
+    </section>
+  </form>
+
+  <nav class="arrows" id="arrows" aria-label="Navigation">
+    <button type="button" id="upBtn" aria-label="Question précédente"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button type="button" id="downBtn" aria-label="Question suivante"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  </nav>
 
   <div class="net-status" id="netStatus" hidden></div>
 
