@@ -53,22 +53,35 @@ En production (`NODE_ENV=production`), le serveur refuse de démarrer sans `ADMI
 | Variable | Rôle |
 |---|---|
 | `ADMIN_PASSWORD` | Mot de passe de l'espace admin (**obligatoire en production**) |
-| `SESSION_SECRET` | Secret de signature des sessions (chaîne aléatoire longue) |
-| `PORT` | Port HTTP (3000 par défaut) |
-| `DATA_DIR` | Dossier de stockage des inscriptions (`./data` par défaut) |
+| `DATABASE_URL` | Base PostgreSQL (Neon…). Créée automatiquement par l'intégration Neon de Vercel. Sans elle, en local, les inscriptions vont dans un fichier JSON. |
+| `SESSION_SECRET` | Facultatif. Secret des sessions admin (dérivé du mot de passe s'il est absent) |
+| `PORT` | Port HTTP en local (3000 par défaut) |
+| `DATA_DIR` | Dossier du fichier JSON en local (`./data` par défaut) |
 
-Les inscriptions sont enregistrées dans `DATA_DIR/registrations.json` (écriture atomique),
-avec une copie de sauvegarde quotidienne `backup-AAAA-MM-JJ.json`.
+## Mise en ligne sur Vercel
 
-## Mise en ligne
+Le projet est prêt pour Vercel (`vercel.json`, fonction `api/index.js`, pages statiques dans `public/`).
+Sur Vercel, les fichiers ne sont pas conservés : les inscriptions sont donc stockées dans une base
+**PostgreSQL Neon** (offre gratuite suffisante). La table est créée automatiquement.
 
-L'application est un unique serveur Node.js : elle se déploie sur n'importe quel hébergeur Node
-(VPS, Render, Railway, Fly.io…). Points à respecter :
+1. Sur [vercel.com](https://vercel.com) : **Add New… → Project**, importez ce dépôt GitHub.
+   Laissez *Framework Preset* sur **Other** et ne changez aucun réglage de build.
+2. **Avant ou juste après le premier déploiement**, ouvrez le projet → onglet **Storage** →
+   **Create Database** → **Neon (Serverless Postgres)** → connectez-la au projet.
+   Vercel ajoute alors `DATABASE_URL` automatiquement.
+3. Onglet **Settings → Environment Variables** : ajoutez `ADMIN_PASSWORD` (un mot de passe solide).
+4. Onglet **Deployments** : **Redeploy** pour que les variables soient prises en compte.
+5. Vérifiez : ouvrez l'adresse du site, faites une inscription test, puis `/admin`, supprimez-la.
 
-1. **Stockage persistant** : montez un disque/volume persistant et pointez `DATA_DIR` dessus,
-   sinon les inscriptions peuvent être perdues lors d'un redémarrage.
-2. **HTTPS** : servez le site en HTTPS (fourni par ces hébergeurs ou par un reverse proxy).
-3. Définissez `NODE_ENV=production`, `ADMIN_PASSWORD` et `SESSION_SECRET`.
+Sans base configurée, le formulaire répond « Base de données non configurée » au lieu de perdre les inscriptions.
+
+**Nom de domaine** : dans *Settings → Domains*, vous pouvez remplacer l'adresse `….vercel.app` par un
+domaine à vous. Générez le QR code **après** avoir choisi l'adresse définitive.
+
+### Autre hébergeur
+
+`npm start` lance un serveur Node classique (VPS, Render, Railway…). Définissez `DATABASE_URL`
+ou, à défaut, un `DATA_DIR` sur un disque persistant, ainsi que `NODE_ENV=production` et `ADMIN_PASSWORD`.
 
 ### Sur le stand
 - Une fois le site en ligne, ouvrez `/admin` → **QR code** (l'adresse publique est préremplie), téléchargez-le et imprimez-le.
@@ -86,8 +99,11 @@ L'ordre de la liste est l'ordre d'affichage ; la vitesse s'adapte au nombre de l
 ## Structure
 
 ```
-server.js            API + serveur web (Express)
-lib/store.js         Stockage JSON (écritures atomiques + sauvegardes)
+server.js            Lancement local (API + fichiers statiques)
+api/index.js         Point d'entrée Vercel
+lib/app.js           API (Express)
+lib/store-pg.js      Stockage PostgreSQL (production)
+lib/store.js         Stockage fichier JSON (local)
 lib/export.js        Génération Excel / PDF / CSV
 public/              Formulaire visiteur (HTML/CSS/JS)
 public/admin/        Espace administrateur
