@@ -9,6 +9,11 @@ pour consulter les inscriptions et les exporter en **Excel**, **PDF** ou **CSV**
 
 **Formulaire visiteur (`/`)** — le visiteur scanne le QR code et arrive directement dessus.
 - Design blanc, épuré, une seule couleur d'accent (orange), **une question par écran** à la manière de Typeform.
+- **Bilingue : anglais par défaut**, bouton **EN / FR** en haut à droite (le choix est mémorisé sur l'appareil).
+  Les pays et secteurs sont toujours **enregistrés en français**, quelle que soit la langue du visiteur,
+  pour que l'admin et les exports restent homogènes. Textes modifiables dans `public/js/i18n.js`.
+- Typographie : *Fraunces* (titres et questions, mots clés en italique orange), *Inter* (texte),
+  *JetBrains Mono* (numéros de question, référence, petites mentions).
 - Écran d'accueil → 7 questions (Nom, Prénoms, Pays d'origine, Secteur d'activité, Fonction, E-mail, Téléphone) → écran de remerciement avec une référence (`CIV-0001`…).
 - Barre de progression, transitions verticales, touche **Entrée** pour valider, lettres **A, B, C…** pour choisir un secteur, flèches ↑ ↓ pour naviguer.
 - Pays : recherche instantanée (accents facultatifs) ; secteur : liste de choix + « Autre » libre ; la question suivante s'affiche automatiquement après un choix.
@@ -105,6 +110,6 @@ lib/app.js           API (Express)
 lib/store-pg.js      Stockage PostgreSQL (production)
 lib/store.js         Stockage fichier JSON (local)
 lib/export.js        Génération Excel / PDF / CSV
-public/              Formulaire visiteur (HTML/CSS/JS)
+public/              Formulaire visiteur (HTML/CSS/JS) ; textes EN/FR dans public/js/i18n.js
 public/admin/        Espace administrateur
 ```

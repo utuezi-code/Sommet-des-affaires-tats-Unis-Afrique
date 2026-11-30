@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Stand Côte d'Ivoire · Enregistrement</title>
-  <meta name="description" content="Enregistrement des visiteurs du stand de la Côte d'Ivoire — Sommet des affaires États-Unis / Afrique, Île Maurice, 06–09 décembre 2026." />
+  <title>Côte d'Ivoire Pavilion · Visitor registration</title>
+  <meta name="description" content="Visitor registration — Côte d'Ivoire Pavilion, U.S.–Africa Business Summit, Mauritius, December 6–9, 2026." />
   <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%23F77F00'/%3E%3Crect x='1' width='1' height='2' fill='%23fff'/%3E%3Crect x='2' width='1' height='2' fill='%23009E60'/%3E%3C/svg%3E" />
+  <link rel="icon" href="/img/armoiries.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
@@ -17,132 +17,138 @@
 
   <header class="brand">
     <img src="/img/armoiries.svg" alt="" aria-hidden="true" />
-    <span>Côte d'Ivoire</span>
+    <span data-i18n="brand">Côte d'Ivoire</span>
   </header>
+
+  <div class="lang" role="group" aria-label="Language / Langue">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+  </div>
 
   <form id="form" class="deck" novalidate autocomplete="on">
     <!-- honeypot anti-robot -->
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
 
-    <!-- 0 · Bienvenue -->
+    <!-- 0 · Welcome -->
     <section class="slide" data-key="welcome">
       <div class="q center">
-        <img class="arms" src="/img/armoiries.svg" alt="Armoiries de la République de Côte d'Ivoire" />
-        <p class="kicker">Sommet des affaires États-Unis / Afrique</p>
-        <h1>Bienvenue sur le stand de la Côte d'Ivoire</h1>
-        <p class="lead">Île Maurice · 06–09 décembre 2026<br />Laissez-nous vos coordonnées pour rester en contact.</p>
+        <img class="arms" src="/img/armoiries.svg" data-i18n-alt="arms.alt" alt="Coat of arms of the Republic of Côte d'Ivoire" />
+        <p class="kicker" data-i18n="welcome.kicker">U.S.–Africa Business Summit</p>
+        <h1 data-i18n="welcome.title">Welcome to the <em>Côte d’Ivoire</em> Pavilion</h1>
+        <p class="lead" data-i18n="welcome.lead">Mauritius · December 6–9, 2026<br />Leave us your details and let’s stay in touch.</p>
         <div class="ok-row center">
-          <button type="button" class="btn" data-next>Commencer</button>
-          <span class="enter">appuyez sur <b>Entrée ↵</b></span>
+          <button type="button" class="btn" data-next data-i18n="welcome.start">Get started</button>
+          <span class="enter" data-i18n="enter">press <b>Enter ↵</b></span>
         </div>
-        <p class="time">Environ 1 minute</p>
+        <p class="time" data-i18n="welcome.time">Takes about 1 minute</p>
         <div class="partners" id="partners" hidden>
-          <p class="partners-label">Avec la participation de</p>
+          <p class="partners-label" data-i18n="partners">In partnership with</p>
           <div class="marquee"><div class="marquee-track" id="logos"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- 1 · Nom -->
+    <!-- 1 · Last name -->
     <section class="slide" data-key="nom">
       <div class="q">
-        <label class="title" for="nom"><span class="num">1<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Quel est votre nom&nbsp;?</label>
-        <input class="answer" id="nom" name="nom" placeholder="Saisissez votre réponse ici…" autocomplete="family-name" maxlength="80" />
+        <label class="title" for="nom"><span class="num">01<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span data-i18n="q.nom">What is your <em>last name</em>?</span></label>
+        <input class="answer" id="nom" name="nom" data-i18n-ph="ph.answer" placeholder="Type your answer here…" autocomplete="family-name" maxlength="80" />
         <p class="err" role="alert"></p>
-        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+        <div class="ok-row"><button type="button" class="btn" data-next><span data-i18n="ok">OK</span> <span>✓</span></button><span class="enter" data-i18n="enter">press <b>Enter ↵</b></span></div>
       </div>
     </section>
 
-    <!-- 2 · Prénoms -->
+    <!-- 2 · First names -->
     <section class="slide" data-key="prenoms">
       <div class="q">
-        <label class="title" for="prenoms"><span class="num">2<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Et vos prénoms&nbsp;?</label>
-        <input class="answer" id="prenoms" name="prenoms" placeholder="Saisissez votre réponse ici…" autocomplete="given-name" maxlength="120" />
+        <label class="title" for="prenoms"><span class="num">02<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span data-i18n="q.prenoms">And your <em>first name(s)</em>?</span></label>
+        <input class="answer" id="prenoms" name="prenoms" data-i18n-ph="ph.answer" placeholder="Type your answer here…" autocomplete="given-name" maxlength="120" />
         <p class="err" role="alert"></p>
-        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+        <div class="ok-row"><button type="button" class="btn" data-next><span data-i18n="ok">OK</span> <span>✓</span></button><span class="enter" data-i18n="enter">press <b>Enter ↵</b></span></div>
       </div>
     </section>
 
-    <!-- 3 · Pays -->
+    <!-- 3 · Country -->
     <section class="slide" data-key="pays">
       <div class="q">
-        <label class="title" for="pays"><span class="num">3<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><span class="hello"></span>Quel est votre pays d'origine&nbsp;?</span></label>
-        <input class="answer" id="pays" name="pays" placeholder="Tapez pour rechercher…" autocomplete="off" maxlength="80"
+        <label class="title" for="pays"><span class="num">03<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><span class="hello"></span><span data-i18n="q.pays">Which <em>country</em> are you from?</span></span></label>
+        <input class="answer" id="pays" name="pays" data-i18n-ph="ph.pays" placeholder="Start typing to search…" autocomplete="off" maxlength="80"
                role="combobox" aria-expanded="true" aria-controls="paysList" aria-autocomplete="list" />
         <ul class="choices country" id="paysList" role="listbox"></ul>
         <p class="err" role="alert"></p>
-        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+        <div class="ok-row"><button type="button" class="btn" data-next><span data-i18n="ok">OK</span> <span>✓</span></button><span class="enter" data-i18n="enter">press <b>Enter ↵</b></span></div>
       </div>
     </section>
 
-    <!-- 4 · Secteur -->
+    <!-- 4 · Sector -->
     <section class="slide" data-key="secteur">
       <div class="q">
-        <p class="title" id="secLbl"><span class="num">4<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Votre secteur d'activité&nbsp;?</p>
-        <p class="help">Choisissez une option</p>
+        <p class="title" id="secLbl"><span class="num">04<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span data-i18n="q.secteur">What is your <em>business sector</em>?</span></p>
+        <p class="help" data-i18n="help.secteur">Choose one option</p>
         <div class="choices letters" id="sectors" role="radiogroup" aria-labelledby="secLbl"></div>
-        <input class="answer small" id="secteurAutre" placeholder="Précisez votre secteur…" maxlength="100" hidden />
+        <input class="answer small" id="secteurAutre" data-i18n-ph="ph.autre" placeholder="Please specify your sector…" maxlength="100" hidden />
         <p class="err" role="alert"></p>
-        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button></div>
+        <div class="ok-row"><button type="button" class="btn" data-next><span data-i18n="ok">OK</span> <span>✓</span></button></div>
       </div>
     </section>
 
-    <!-- 5 · Fonction -->
+    <!-- 5 · Job title -->
     <section class="slide" data-key="fonction">
       <div class="q">
-        <label class="title" for="fonction"><span class="num">5<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Quelle est votre fonction&nbsp;?</label>
-        <p class="help">Par exemple : Directeur général, Chargée d'investissements…</p>
-        <input class="answer" id="fonction" name="fonction" placeholder="Saisissez votre réponse ici…" autocomplete="organization-title" maxlength="120" />
+        <label class="title" for="fonction"><span class="num">05<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span data-i18n="q.fonction">What is your <em>job title</em>?</span></label>
+        <p class="help" data-i18n="help.fonction">For example: CEO, Investment Officer…</p>
+        <input class="answer" id="fonction" name="fonction" data-i18n-ph="ph.answer" placeholder="Type your answer here…" autocomplete="organization-title" maxlength="120" />
         <p class="err" role="alert"></p>
-        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+        <div class="ok-row"><button type="button" class="btn" data-next><span data-i18n="ok">OK</span> <span>✓</span></button><span class="enter" data-i18n="enter">press <b>Enter ↵</b></span></div>
       </div>
     </section>
 
-    <!-- 6 · E-mail -->
+    <!-- 6 · Email -->
     <section class="slide" data-key="email">
       <div class="q">
-        <label class="title" for="email"><span class="num">6<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Votre adresse e-mail&nbsp;?</label>
-        <input class="answer" id="email" name="email" type="email" inputmode="email" placeholder="nom@exemple.com" autocomplete="email" maxlength="160" />
+        <label class="title" for="email"><span class="num">06<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span data-i18n="q.email">Your <em>email address</em>?</span></label>
+        <input class="answer" id="email" name="email" type="email" inputmode="email" data-i18n-ph="ph.email" placeholder="name@example.com" autocomplete="email" maxlength="160" />
         <p class="err" role="alert"></p>
-        <div class="ok-row"><button type="button" class="btn" data-next>OK <span>✓</span></button><span class="enter">appuyez sur <b>Entrée ↵</b></span></div>
+        <div class="ok-row"><button type="button" class="btn" data-next><span data-i18n="ok">OK</span> <span>✓</span></button><span class="enter" data-i18n="enter">press <b>Enter ↵</b></span></div>
       </div>
     </section>
 
-    <!-- 7 · Téléphone -->
+    <!-- 7 · Phone -->
     <section class="slide" data-key="tel">
       <div class="q">
-        <label class="title" for="tel"><span class="num">7<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Et votre numéro de téléphone&nbsp;?</label>
-        <p class="help">Avec l'indicatif du pays, par exemple +230 5 123 4567</p>
+        <label class="title" for="tel"><span class="num">07<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span data-i18n="q.tel">And your <em>phone number</em>?</span></label>
+        <p class="help" data-i18n="help.tel">Include your country code, e.g. +1 202 555 0123</p>
         <input class="answer" id="tel" name="tel" type="tel" inputmode="tel" placeholder="+…" autocomplete="tel" maxlength="22" />
         <p class="err" role="alert"></p>
         <div class="ok-row">
-          <button type="submit" class="btn" id="submitBtn"><span class="lbl">Envoyer</span><span class="spinner" aria-hidden="true"></span></button>
-          <span class="enter">appuyez sur <b>Entrée ↵</b></span>
+          <button type="submit" class="btn" id="submitBtn"><span class="lbl" data-i18n="submit">Submit</span><span class="spinner" aria-hidden="true"></span></button>
+          <span class="enter" data-i18n="enter">press <b>Enter ↵</b></span>
         </div>
-        <p class="privacy">Vos données sont utilisées uniquement par la délégation ivoirienne dans le cadre du sommet.</p>
+        <p class="privacy" data-i18n="privacy">Your information will only be used by the Ivorian delegation in connection with the summit.</p>
       </div>
     </section>
 
-    <!-- Merci -->
+    <!-- Thank you -->
     <section class="slide" data-key="done">
       <div class="q center">
         <div class="check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-        <h1 id="okTitle">Merci&nbsp;!</h1>
-        <p class="lead" id="okText">Votre inscription est confirmée.</p>
-        <div class="ref" id="okRefBox"><small>Votre référence</small><b id="okRef"></b></div>
-        <button type="button" class="link" id="againBtn">Nouvelle inscription</button>
+        <h1 id="okTitle">Thank you!</h1>
+        <p class="lead" id="okText"></p>
+        <div class="ref" id="okRefBox"><small data-i18n="done.ref">Your reference</small><b id="okRef"></b></div>
+        <button type="button" class="link" id="againBtn" data-i18n="done.new">New registration</button>
       </div>
     </section>
   </form>
 
   <nav class="arrows" id="arrows" aria-label="Navigation">
-    <button type="button" id="upBtn" aria-label="Question précédente"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
-    <button type="button" id="downBtn" aria-label="Question suivante"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" id="upBtn" data-i18n-aria="nav.up" aria-label="Previous question"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button type="button" id="downBtn" data-i18n-aria="nav.down" aria-label="Next question"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
   </nav>
 
   <div class="net-status" id="netStatus" hidden></div>
 
   <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>

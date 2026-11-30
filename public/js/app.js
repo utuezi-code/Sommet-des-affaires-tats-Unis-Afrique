@@ -2,7 +2,44 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+  /* ============================================ Langue (anglais par défaut) */
+  const DICT = window.CIV_I18N || {};
+  const LKEY = 'civ_lang';
+  let lang = 'en';
+  try { const saved = localStorage.getItem(LKEY); if (saved && DICT[saved]) lang = saved; } catch { /* indisponible */ }
+  const t = (key, vars = {}) => (DICT[lang][key] ?? DICT.en[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  const idx = () => (lang === 'fr' ? 0 : 1); // index dans les paires [fr, en]
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t('meta.title');
+    $$('[data-i18n]').forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+    $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    $$('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    $$('[data-i18n-alt]').forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    renderSectors();
+    // le pays déjà saisi est affiché dans la nouvelle langue
+    const c = findCountry(paysIn.value);
+    if (c) paysIn.value = c[idx()];
+    if (keys[cur] === 'pays') renderCountries();
+    updateHello();
+    $$('.err').forEach((e) => { if (e.dataset.key) e.textContent = t(e.dataset.key); });
+    if (lastDone) renderDone();
+    showQueue();
+  }
+  $$('.lang button').forEach((b) => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem(LKEY, lang); } catch { /* indisponible */ }
+    applyLang();
+    const f = $('.slide.active .answer:not([hidden])');
+    if (f) f.focus({ preventScroll: true });
+  }));
+
+  /* ============================================ Navigation */
   const form = $('#form');
   const slides = $$('.slide');
   const keys = slides.map((s) => s.dataset.key);
@@ -11,7 +48,6 @@
   let cur = 0;
   let busy = false;
 
-  /* ============================================ Navigation */
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     cur = i;
@@ -56,51 +92,53 @@
   /* ============================================ Validation */
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const TEL_RE = /^\+?[0-9 ().-]{6,22}$/;
-  function showErr(key, msg) {
+  function showErr(key, msgKey) {
     const e = $('.err', slideOf(key));
     e.textContent = '';
-    if (msg) requestAnimationFrame(() => { e.textContent = msg; });
+    e.dataset.key = msgKey || '';
+    if (msgKey) requestAnimationFrame(() => { e.textContent = t(msgKey); });
   }
   function validate(key) {
     let msg = '';
     const val = (id) => $('#' + id).value.trim();
     if (key === 'secteur') {
-      if (!secteur) msg = 'Veuillez choisir une option';
-      else if (secteur === 'Autre' && !val('secteurAutre')) msg = 'Veuillez préciser votre secteur';
+      if (!secteur) msg = 'err.choose';
+      else if (secteur === OTHER && !val('secteurAutre')) msg = 'err.other';
     } else {
       const v = val(key);
-      if (!v) msg = 'Veuillez remplir ce champ';
-      else if (key === 'email' && !EMAIL_RE.test(v)) msg = "Cette adresse e-mail ne semble pas valide";
-      else if (key === 'tel' && !TEL_RE.test(v)) msg = 'Ce numéro ne semble pas valide';
+      if (!v) msg = 'err.required';
+      else if (key === 'email' && !EMAIL_RE.test(v)) msg = 'err.email';
+      else if (key === 'tel' && !TEL_RE.test(v)) msg = 'err.tel';
     }
     showErr(key, msg);
     return !msg;
   }
-  $$('.answer').forEach((i) => i.addEventListener('input', () => {
-    const key = i.closest('.slide').dataset.key;
-    showErr(key, '');
-  }));
+  $$('.answer').forEach((i) => i.addEventListener('input', () => showErr(i.closest('.slide').dataset.key, '')));
 
   // Personnalisation avec le prénom
-  $('#prenoms').addEventListener('input', () => {
+  function updateHello() {
     const p = $('#prenoms').value.trim().split(/\s+/)[0];
-    $('.hello', slideOf('pays')).textContent = p ? `Ravi de vous rencontrer, ${p}.` : '';
-  });
+    $('.hello', slideOf('pays')).textContent = p ? t('hello', { name: p }) : '';
+  }
+  $('#prenoms').addEventListener('input', updateHello);
 
-  /* ============================================ Pays */
+  /* ============================================ Pays (recherche FR + EN) */
   const PAYS = window.CIV_PAYS || [];
-  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const paysIn = $('#pays'), paysList = $('#paysList');
   let shown = [], active = 0;
+  const findCountry = (v) => { const n = norm(v.trim()); return n ? PAYS.find((p) => norm(p[0]) === n || norm(p[1]) === n) : null; };
   function renderCountries() {
     const q = norm(paysIn.value.trim());
-    shown = (q ? PAYS.filter((p) => norm(p).includes(q)).sort((a, b) => norm(a).indexOf(q) - norm(b).indexOf(q)) : PAYS).slice(0, 40);
+    const i = idx();
+    const score = (p) => { const a = norm(p[i]).indexOf(q); return a >= 0 ? a : 100 + norm(p[1 - i]).indexOf(q); };
+    shown = (q ? PAYS.filter((p) => norm(p[0]).includes(q) || norm(p[1]).includes(q)).sort((a, b) => score(a) - score(b)) : PAYS).slice(0, 40);
     active = 0;
-    paysList.innerHTML = shown.map((p, i) => {
-      let label = esc(p);
-      if (q) { const k = norm(p).indexOf(q); label = esc(p.slice(0, k)) + '<mark>' + esc(p.slice(k, k + q.length)) + '</mark>' + esc(p.slice(k + q.length)); }
-      return `<li><button type="button" class="choice" role="option" tabindex="-1" data-v="${esc(p)}" aria-selected="${!!q && i === 0}">${label}</button></li>`;
+    paysList.innerHTML = shown.map((p, k) => {
+      const name = p[i];
+      let label = esc(name);
+      const at = q ? norm(name).indexOf(q) : -1;
+      if (at >= 0) label = esc(name.slice(0, at)) + '<mark>' + esc(name.slice(at, at + q.length)) + '</mark>' + esc(name.slice(at + q.length));
+      return `<li><button type="button" class="choice" role="option" tabindex="-1" data-v="${esc(name)}" aria-selected="${!!q && k === 0}"><span>${label}</span></button></li>`;
     }).join('');
   }
   function setActive(i) {
@@ -122,9 +160,8 @@
   paysIn.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-    else if (e.key === 'Enter' && shown.length && paysIn.value.trim()) {
-      const exact = shown.find((p) => norm(p) === norm(paysIn.value.trim()));
-      if (!exact) { e.preventDefault(); pickCountry(shown[active]); }
+    else if (e.key === 'Enter' && shown.length && paysIn.value.trim() && !findCountry(paysIn.value)) {
+      e.preventDefault(); pickCountry(shown[active][idx()]);
     }
   });
   paysList.addEventListener('click', (e) => {
@@ -132,19 +169,22 @@
   });
 
   /* ============================================ Secteurs (A, B, C…) */
-  const sectors = window.CIV_SECTEURS || [];
+  const SECTORS = window.CIV_SECTEURS || [];
+  const OTHER = 'Autre';
   const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const secWrap = $('#sectors'), otherIn = $('#secteurAutre');
-  let secteur = '';
-  secWrap.innerHTML = sectors.map((s, i) =>
-    `<button type="button" class="choice" role="radio" aria-checked="false" data-v="${esc(s)}"><span class="key">${LETTERS[i]}</span><span>${esc(s)}</span><svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>`).join('');
+  let secteur = ''; // valeur enregistrée (libellé français)
+  function renderSectors() {
+    secWrap.innerHTML = SECTORS.map((s, i) =>
+      `<button type="button" class="choice" role="radio" aria-checked="${s[0] === secteur}" data-v="${esc(s[0])}"><span class="key">${LETTERS[i]}</span><span>${esc(s[idx()])}</span><svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>`).join('');
+  }
   function pickSector(b) {
     secteur = b.dataset.v;
     $$('.choice', secWrap).forEach((x) => x.setAttribute('aria-checked', x === b));
     showErr('secteur', '');
     b.classList.remove('blink'); void b.offsetWidth; b.classList.add('blink');
-    otherIn.hidden = secteur !== 'Autre';
-    if (secteur === 'Autre') { otherIn.focus(); otherIn.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    otherIn.hidden = secteur !== OTHER;
+    if (secteur === OTHER) { otherIn.focus(); otherIn.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     busy = true;
     setTimeout(() => { busy = false; go(keys.indexOf('secteur') + 1); }, 600);
   }
@@ -152,7 +192,7 @@
   document.addEventListener('keydown', (e) => {
     if (keys[cur] !== 'secteur' || e.target === otherIn || e.metaKey || e.ctrlKey || e.altKey) return;
     const i = LETTERS.indexOf(e.key.toUpperCase());
-    if (e.key.length === 1 && i >= 0 && i < sectors.length) pickSector($$('.choice', secWrap)[i]);
+    if (e.key.length === 1 && i >= 0 && i < SECTORS.length) pickSector($$('.choice', secWrap)[i]);
   });
 
   /* ============================================ Envoi + file hors ligne */
@@ -162,12 +202,12 @@
   function showQueue() {
     const n = readQ().length;
     $('#netStatus').hidden = !n;
-    $('#netStatus').textContent = `${n} inscription(s) en attente d'envoi…`;
+    $('#netStatus').textContent = t('queue', { n });
   }
   async function post(payload) {
     const r = await fetch('/api/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) { const err = new Error(d.error || 'Erreur serveur'); err.status = r.status; err.fields = d.fields; throw err; }
+    if (!r.ok) { const err = new Error(d.error || 'Server error'); err.status = r.status; err.fields = d.fields; throw err; }
     return d;
   }
   async function flushQueue() {
@@ -179,13 +219,15 @@
     }
     writeQ(rest); showQueue();
   }
-  setInterval(flushQueue, 15000); addEventListener('online', flushQueue); flushQueue();
+  setInterval(flushQueue, 15000); addEventListener('online', flushQueue);
 
   async function submit() {
     const v = (id) => $('#' + id).value.trim();
+    const c = findCountry(v('pays'));
     const payload = {
-      nom: v('nom'), prenoms: v('prenoms'), pays: v('pays'),
-      secteur: secteur === 'Autre' ? `Autre : ${v('secteurAutre')}` : secteur,
+      nom: v('nom'), prenoms: v('prenoms'),
+      pays: c ? c[0] : v('pays'), // enregistré en français pour des statistiques homogènes
+      secteur: secteur === OTHER ? `Autre : ${v('secteurAutre')}` : secteur,
       fonction: v('fonction'), email: v('email'), tel: v('tel'),
       website: form.website.value,
     };
@@ -201,33 +243,36 @@
       } else if (err.fields) {
         const first = keys.find((k) => err.fields[k]);
         go(keys.indexOf(first));
-        showErr(first, err.fields[first]);
+        showErr(first, first === 'email' ? 'err.email' : first === 'tel' ? 'err.tel' : 'err.required');
       } else {
-        showErr('tel', err.message);
+        showErr('tel', 'err.server');
       }
     } finally {
       busy = false; btn.classList.remove('loading');
     }
   }
 
-  function done(p, ref, already, offline) {
-    const first = p.prenoms.split(/\s+/)[0];
-    $('#okTitle').textContent = already ? `Re-bonjour ${first} !` : `Merci ${first} !`;
-    $('#okText').textContent = offline
-      ? 'Connexion momentanément indisponible : votre inscription est gardée sur cet appareil et sera envoyée automatiquement.'
-      : already ? 'Vous étiez déjà inscrit(e). Ravi de vous revoir sur notre stand.'
-        : "Votre inscription est confirmée. Bienvenue sur le stand de la Côte d'Ivoire.";
+  let lastDone = null;
+  function renderDone() {
+    const { p, ref, already, offline } = lastDone;
+    const name = p.prenoms.split(/\s+/)[0];
+    $('#okTitle').textContent = t(already ? 'done.again' : 'done.title', { name });
+    $('#okText').textContent = t(offline ? 'done.offline' : already ? 'done.already' : 'done.text');
     $('#okRefBox').hidden = !ref;
     $('#okRef').textContent = ref || '';
+  }
+  function done(p, ref, already, offline) {
+    lastDone = { p, ref, already, offline };
+    renderDone();
     go(keys.indexOf('done'));
   }
 
   $('#againBtn').addEventListener('click', () => {
     form.reset();
-    secteur = ''; otherIn.hidden = true;
-    $$('.choice', secWrap).forEach((x) => x.setAttribute('aria-checked', 'false'));
-    $$('.err').forEach((e) => { e.textContent = ''; });
-    $('.hello', slideOf('pays')).textContent = '';
+    secteur = ''; otherIn.hidden = true; lastDone = null;
+    renderSectors();
+    $$('.err').forEach((e) => { e.textContent = ''; e.dataset.key = ''; });
+    updateHello();
     go(0);
   });
 
@@ -250,5 +295,7 @@
     });
   }
 
+  applyLang();
+  flushQueue();
   go(0);
 })();
