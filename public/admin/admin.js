@@ -89,7 +89,12 @@
     $('#loginMsg').textContent = '';
     const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('#pwd').value }) });
     if (r.ok) { $('#pwd').value = ''; showApp(); }
-    else { const d = await r.json().catch(() => ({})); $('#loginMsg').textContent = d.error || 'Erreur'; }
+    else {
+      const d = await r.json().catch(() => null);
+      $('#loginMsg').textContent = d && d.error
+        ? d.error
+        : `Erreur ${r.status} : le serveur ne répond pas correctement. Ouvrez /api/health pour le diagnostic.`;
+    }
   });
 
   $('#logout').addEventListener('click', async () => { await fetch('/api/admin/logout', { method: 'POST' }); known = null; showLogin(); });
