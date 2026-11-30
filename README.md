@@ -7,23 +7,21 @@ pour consulter les inscriptions et les exporter en **Excel**, **PDF** ou **CSV**
 
 ## Fonctionnalités
 
-**Formulaire visiteur (`/`)**
-- Design sombre « high-tech » aux couleurs ivoiriennes : réseau de particules interactif, aurores, sol en grille animé, panneau en verre avec bordure lumineuse.
-- Formulaire en 3 étapes animées : *Identité* (Nom, Prénoms, Pays d'origine) → *Profil* (Secteur d'activité, Fonction) → *Contact* (E-mail, Téléphone).
-- Recherche de pays avec autocomplétion (sans accents requis), secteurs en tuiles cliquables (+ « Autre » libre).
-- Validation en temps réel, compteur des visiteurs en direct, compte à rebours du sommet (« En direct · Jour X/4 » pendant l'événement).
-- Écran de succès : animation, confettis, badge visiteur numérique avec référence `CIV-0001`…
-- **Mode borne** : retour automatique au formulaire vide après 25 s pour le visiteur suivant.
-- **Tolérance aux coupures réseau** : si la connexion tombe, l'inscription est gardée sur l'appareil et renvoyée automatiquement.
-- Un e-mail déjà enregistré n'est pas dupliqué (le visiteur est accueilli par « Re-bonjour »).
+**Formulaire visiteur (`/`)** — pensé pour le téléphone : le visiteur scanne le QR code et arrive directement dessus.
+- Une seule page, design sobre (fond sombre, une seule couleur d'accent : orange), animations discrètes.
+- Champs : Nom, Prénoms, Pays d'origine (recherche avec autocomplétion), Secteur d'activité (liste + « Autre » libre), Fonction, E-mail, Téléphone.
+- Validation immédiate, écran de confirmation avec une référence (`CIV-0001`…).
+- Un e-mail déjà enregistré n'est pas dupliqué.
+- Si la connexion tombe au moment de l'envoi, l'inscription est gardée sur le téléphone et renvoyée automatiquement.
 
 **Espace admin (`/admin`)**
 - Connexion par mot de passe (session de 12 h).
 - Indicateurs : total, inscriptions du jour (heure de Maurice), pays représentés, secteurs ; classements par pays et par secteur.
 - Tableau avec recherche instantanée, actualisation automatique toutes les 10 s, suppression d'une entrée.
+- Bouton **QR code** : génère le QR code vers le formulaire, à télécharger en PNG ou SVG pour l'impression.
 - **Exports** (tiennent compte de la recherche en cours) :
   - **Excel (.xlsx)** : feuille « Inscriptions » mise en forme (filtres, en-tête figé) + feuille « Statistiques ».
-  - **PDF** : registre A4 paysage aux couleurs nationales, paginé.
+  - **PDF** : registre A4 paysage, paginé.
   - **CSV** compatible Excel (séparateur `;`, UTF-8).
 
 ## Démarrage rapide
@@ -71,8 +69,7 @@ L'application est un unique serveur Node.js : elle se déploie sur n'importe que
 3. Définissez `NODE_ENV=production`, `ADMIN_PASSWORD` et `SESSION_SECRET`.
 
 ### Sur le stand
-- Ouvrez le formulaire en plein écran sur une ou plusieurs tablettes (mode kiosque du navigateur).
-- Affichez un **QR code** pointant vers l'URL publique pour que les visiteurs s'inscrivent depuis leur téléphone.
+- Une fois le site en ligne, ouvrez `/admin` → **QR code** (l'adresse publique est préremplie), téléchargez-le et imprimez-le.
 - Gardez `/admin` ouvert sur un poste de l'équipe pour suivre les arrivées en direct.
 
 ## Structure

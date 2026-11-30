@@ -3,209 +3,110 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Stand Côte d'Ivoire · Sommet des affaires États-Unis / Afrique</title>
-  <meta name="description" content="Enregistrez-vous au stand de la Côte d'Ivoire — Sommet des affaires États-Unis / Afrique, Île Maurice, 06–09 décembre 2026." />
-  <meta name="theme-color" content="#050816" />
+  <title>Stand Côte d'Ivoire · Enregistrement</title>
+  <meta name="description" content="Enregistrement des visiteurs du stand de la Côte d'Ivoire — Sommet des affaires États-Unis / Afrique, Île Maurice, 06–09 décembre 2026." />
+  <meta name="theme-color" content="#0b0c10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%23F77F00'/%3E%3Crect x='1' width='1' height='2' fill='%23fff'/%3E%3Crect x='2' width='1' height='2' fill='%23009E60'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="grid-floor" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div>
-        <strong>Côte d'Ivoire</strong>
-        <small>Pavillon national</small>
+  <main class="page">
+    <header class="head">
+      <div class="brand">
+        <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span>Côte d'Ivoire</span>
       </div>
-    </div>
-    <div class="event-pill">
-      <span class="live-dot"></span>
-      <span>Sommet des affaires <b>États-Unis / Afrique</b></span>
-      <span class="sep">·</span>
-      <span>Île Maurice · 06–09 déc. 2026</span>
-    </div>
-  </header>
+      <h1>Enregistrement visiteur</h1>
+      <p class="sub">Sommet des affaires États-Unis / Afrique<br />Île Maurice · 06–09 décembre 2026</p>
+    </header>
 
-  <main class="layout">
-    <!-- ======================= HERO ======================= -->
-    <section class="hero">
-      <p class="eyebrow reveal"><span class="chip">Bienvenue · Welcome</span></p>
-      <h1 class="reveal">
-        Investissez dans<br />
-        <span class="grad">la Côte d'Ivoire</span><br />
-        <span class="rotator" aria-live="polite"><span id="rotWord">Agro-industrie</span><span class="caret"></span></span>
-      </h1>
-      <p class="lead reveal">
-        Première économie de l'UEMOA, hub d'Afrique de l'Ouest et partenaire stratégique des États-Unis.
-        Enregistrez-vous pour rester connecté(e) à nos opportunités d'affaires.
-      </p>
+    <section class="card" id="card">
+      <form id="form" novalidate autocomplete="on">
+        <!-- honeypot anti-robot -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
 
-      <div class="kpis reveal">
-        <div class="kpi"><b data-count="6.5" data-dec="1">0</b><span>% de croissance moyenne*</span></div>
-        <div class="kpi"><b data-count="1">0</b><span>er producteur mondial de cacao</span></div>
-        <div class="kpi"><b id="liveTotal">0</b><span>visiteurs enregistrés au stand</span></div>
-      </div>
-
-      <div class="countdown reveal" id="countdown">
-        <div class="cd-label" id="cdLabel">Ouverture du sommet dans</div>
-        <div class="cd-grid">
-          <div><b id="cdD">00</b><span>jours</span></div>
-          <div><b id="cdH">00</b><span>heures</span></div>
-          <div><b id="cdM">00</b><span>min</span></div>
-          <div><b id="cdS">00</b><span>sec</span></div>
+        <div class="row">
+          <div class="field">
+            <input id="nom" name="nom" required placeholder=" " autocomplete="family-name" maxlength="80" />
+            <label for="nom">Nom</label>
+            <em class="err"></em>
+          </div>
+          <div class="field">
+            <input id="prenoms" name="prenoms" required placeholder=" " autocomplete="given-name" maxlength="120" />
+            <label for="prenoms">Prénoms</label>
+            <em class="err"></em>
+          </div>
         </div>
-      </div>
-      <p class="footnote reveal">* Moyenne indicative de la dernière décennie.</p>
-    </section>
 
-    <!-- ======================= FORM ======================= -->
-    <section class="panel-wrap">
-      <div class="panel" id="panel">
-        <div class="panel-glow" aria-hidden="true"></div>
-
-        <form id="form" novalidate autocomplete="on">
-          <div class="panel-head">
-            <div>
-              <h2>Enregistrement visiteur</h2>
-              <p class="muted">Moins de 30 secondes · 3 étapes</p>
-            </div>
-            <div class="ring" aria-hidden="true">
-              <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" id="ringFg"/></svg>
-              <span id="ringTxt">1/3</span>
-            </div>
-          </div>
-
-          <ol class="steps" aria-label="Progression">
-            <li class="active" data-s="0"><span>1</span>Identité</li>
-            <li data-s="1"><span>2</span>Profil</li>
-            <li data-s="2"><span>3</span>Contact</li>
-          </ol>
-
-          <!-- honeypot anti-robot -->
-          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-
-          <div class="viewport">
-            <div class="track" id="track">
-              <!-- STEP 1 -->
-              <fieldset class="step" data-step="0">
-                <legend class="sr">Identité</legend>
-                <div class="field">
-                  <input id="nom" name="nom" required placeholder=" " autocomplete="family-name" maxlength="80" />
-                  <label for="nom">Nom</label>
-                  <em class="err"></em>
-                </div>
-                <div class="field">
-                  <input id="prenoms" name="prenoms" required placeholder=" " autocomplete="given-name" maxlength="120" />
-                  <label for="prenoms">Prénoms</label>
-                  <em class="err"></em>
-                </div>
-                <div class="field combo">
-                  <input id="pays" name="pays" required placeholder=" " autocomplete="off" maxlength="80"
-                         role="combobox" aria-expanded="false" aria-controls="paysList" aria-autocomplete="list" />
-                  <label for="pays">Pays d'origine</label>
-                  <svg class="combo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c2.8 2.7 4 6.2 4 10s-1.2 7.3-4 10m0-20C9.2 4.7 8 8.2 8 12s1.2 7.3 4 10M2.5 9h19M2.5 15h19"/></svg>
-                  <ul class="combo-list" id="paysList" role="listbox"></ul>
-                  <em class="err"></em>
-                </div>
-              </fieldset>
-
-              <!-- STEP 2 -->
-              <fieldset class="step" data-step="1">
-                <legend class="sr">Profil professionnel</legend>
-                <p class="field-title">Secteur d'activité</p>
-                <div class="sectors" id="sectors" role="radiogroup" aria-label="Secteur d'activité"></div>
-                <div class="field other-field" id="otherWrap" hidden>
-                  <input id="secteurAutre" placeholder=" " maxlength="100" />
-                  <label for="secteurAutre">Précisez votre secteur</label>
-                  <em class="err"></em>
-                </div>
-                <input type="hidden" id="secteur" name="secteur" />
-                <em class="err" id="secteurErr"></em>
-                <div class="field">
-                  <input id="fonction" name="fonction" required placeholder=" " autocomplete="organization-title" maxlength="120" />
-                  <label for="fonction">Fonction</label>
-                  <em class="err"></em>
-                </div>
-              </fieldset>
-
-              <!-- STEP 3 -->
-              <fieldset class="step" data-step="2">
-                <legend class="sr">Contact</legend>
-                <div class="field">
-                  <input id="email" name="email" type="email" required placeholder=" " autocomplete="email" inputmode="email" maxlength="160" />
-                  <label for="email">E-mail</label>
-                  <em class="err"></em>
-                </div>
-                <div class="field">
-                  <input id="tel" name="tel" type="tel" required placeholder=" " autocomplete="tel" inputmode="tel" maxlength="22" />
-                  <label for="tel">Téléphone (avec indicatif, ex. +230…)</label>
-                  <em class="err"></em>
-                </div>
-                <label class="consent">
-                  <input type="checkbox" id="consent" required />
-                  <span class="box"></span>
-                  <span>J'accepte d'être recontacté(e) par la délégation ivoirienne au sujet des opportunités d'affaires.</span>
-                </label>
-                <em class="err" id="consentErr"></em>
-              </fieldset>
-            </div>
-          </div>
-
-          <div class="actions">
-            <button type="button" class="btn ghost" id="prevBtn" disabled>
-              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg> Retour
-            </button>
-            <button type="submit" class="btn primary" id="nextBtn">
-              <span class="lbl">Continuer</span>
-              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-              <span class="spinner" aria-hidden="true"></span>
-            </button>
-          </div>
-          <p class="form-msg" id="formMsg" role="alert"></p>
-        </form>
-
-        <!-- SUCCESS -->
-        <div class="success" id="success" hidden>
-          <div class="check">
-            <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
-          </div>
-          <h2 id="okTitle">Merci&nbsp;!</h2>
-          <p class="muted" id="okText">Votre enregistrement est confirmé.</p>
-
-          <div class="badge3d" id="badge">
-            <div class="badge-inner">
-              <div class="badge-top">
-                <div class="flag sm"><i></i><i></i><i></i></div>
-                <span>VISITEUR · STAND CÔTE D'IVOIRE</span>
-              </div>
-              <div class="badge-name" id="bName">—</div>
-              <div class="badge-meta" id="bMeta">—</div>
-              <div class="badge-foot">
-                <div><small>Référence</small><b id="bRef">CIV-0000</b></div>
-                <div class="badge-code" id="bCode" aria-hidden="true"></div>
-              </div>
-            </div>
-          </div>
-
-          <button class="btn primary wide" id="againBtn">Nouvel enregistrement <span id="againCd"></span></button>
+        <div class="field combo">
+          <input id="pays" name="pays" required placeholder=" " autocomplete="off" maxlength="80"
+                 role="combobox" aria-expanded="false" aria-controls="paysList" aria-autocomplete="list" />
+          <label for="pays">Pays d'origine</label>
+          <ul class="combo-list" id="paysList" role="listbox"></ul>
+          <em class="err"></em>
         </div>
+
+        <div class="field select">
+          <select id="secteur" name="secteur" required>
+            <option value="" selected disabled hidden></option>
+          </select>
+          <label for="secteur">Secteur d'activité</label>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <em class="err"></em>
+        </div>
+
+        <div class="field" id="otherWrap" hidden>
+          <input id="secteurAutre" placeholder=" " maxlength="100" />
+          <label for="secteurAutre">Précisez votre secteur</label>
+          <em class="err"></em>
+        </div>
+
+        <div class="field">
+          <input id="fonction" name="fonction" required placeholder=" " autocomplete="organization-title" maxlength="120" />
+          <label for="fonction">Fonction</label>
+          <em class="err"></em>
+        </div>
+
+        <div class="field">
+          <input id="email" name="email" type="email" required placeholder=" " autocomplete="email" inputmode="email" maxlength="160" />
+          <label for="email">E-mail</label>
+          <em class="err"></em>
+        </div>
+
+        <div class="field">
+          <input id="tel" name="tel" type="tel" required placeholder=" " autocomplete="tel" inputmode="tel" maxlength="22" />
+          <label for="tel">Téléphone (avec indicatif)</label>
+          <em class="err"></em>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">
+          <span class="lbl">Valider mon inscription</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+        <p class="privacy">Vos données sont utilisées uniquement par la délégation ivoirienne dans le cadre du sommet.</p>
+      </form>
+
+      <div class="success" id="success" hidden>
+        <div class="check">
+          <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+        </div>
+        <h2 id="okTitle">Merci&nbsp;!</h2>
+        <p class="muted" id="okText">Votre enregistrement est confirmé.</p>
+        <div class="ref">
+          <small>Votre référence</small>
+          <b id="okRef">CIV-0000</b>
+        </div>
+        <button class="btn ghost" id="againBtn">Nouvelle inscription</button>
       </div>
-      <p class="privacy">🔒 Vos données sont utilisées uniquement par la délégation ivoirienne dans le cadre du sommet.</p>
     </section>
   </main>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="ticker"></div>
-  </div>
-
-  <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="net-status" id="netStatus" hidden></div>
 
   <script src="/js/data.js"></script>

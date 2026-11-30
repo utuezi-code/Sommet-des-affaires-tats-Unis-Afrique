@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
+const QRCode = require('qrcode');
 const Store = require('./lib/store');
 const { toExcel, toPdf, toCsv, tally } = require('./lib/export');
 
@@ -179,6 +180,20 @@ app.get('/api/admin/export.csv', requireAdmin, (req, res) => {
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="inscriptions-stand-civ-${fileStamp()}.csv"`);
   res.send(toCsv(filtered(req)));
+});
+
+function qrTarget(req) {
+  try {
+    const u = new URL(String(req.query.u || ''));
+    if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+  } catch { /* adresse invalide */ }
+  return `${req.protocol}://${req.get('host')}/`;
+}
+app.get('/api/admin/qr.png', requireAdmin, async (req, res) => {
+  res.type('png').send(await QRCode.toBuffer(qrTarget(req), { width: 1200, margin: 2, errorCorrectionLevel: 'M' }));
+});
+app.get('/api/admin/qr.svg', requireAdmin, async (req, res) => {
+  res.type('image/svg+xml').send(await QRCode.toString(qrTarget(req), { type: 'svg', margin: 2, errorCorrectionLevel: 'M' }));
 });
 
 /* -------------------------------------------------------------- static */

@@ -37,6 +37,7 @@
       </div>
       <div class="top-actions">
         <span class="sync" id="sync"><span class="dot"></span>Synchronisé</span>
+        <button class="btn ghost" id="qrBtn">QR code</button>
         <a class="btn ghost" href="/" target="_blank" rel="noopener">Voir le formulaire ↗</a>
         <button class="btn ghost" id="logout">Déconnexion</button>
       </div>
@@ -85,6 +86,20 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div class="modal" id="qrModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <h2 id="qrTitle">QR code du formulaire</h2>
+      <p class="muted">À imprimer et afficher sur le stand. Le visiteur le scanne et arrive directement sur le formulaire.</p>
+      <input class="qr-url" id="qrUrl" type="url" aria-label="Adresse du formulaire" />
+      <div class="qr-box"><img id="qrImg" alt="QR code vers le formulaire" /></div>
+      <div class="modal-actions">
+        <a class="btn primary" id="qrPng" download="qr-stand-cote-ivoire.png">Télécharger PNG</a>
+        <a class="btn ghost" id="qrSvg" download="qr-stand-cote-ivoire.svg">SVG (impression)</a>
+        <button class="btn ghost" id="qrClose">Fermer</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" hidden></div>

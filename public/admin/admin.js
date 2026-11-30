@@ -104,6 +104,21 @@
     if (r.ok) { toast('Inscription supprimée'); load(); } else toast('Suppression impossible');
   });
 
+  /* QR code */
+  function qrRefresh() {
+    const u = encodeURIComponent($('#qrUrl').value.trim());
+    $('#qrImg').src = '/api/admin/qr.png?u=' + u;
+    $('#qrPng').href = '/api/admin/qr.png?u=' + u;
+    $('#qrSvg').href = '/api/admin/qr.svg?u=' + u;
+  }
+  $('#qrBtn').addEventListener('click', () => {
+    if (!$('#qrUrl').value) $('#qrUrl').value = location.origin + '/';
+    qrRefresh(); $('#qrModal').hidden = false;
+  });
+  $('#qrUrl').addEventListener('change', qrRefresh);
+  $('#qrClose').addEventListener('click', () => { $('#qrModal').hidden = true; });
+  $('#qrModal').addEventListener('click', (e) => { if (e.target.id === 'qrModal') $('#qrModal').hidden = true; });
+
   // Vérification de session au chargement
   fetch('/api/admin/registrations', { method: 'HEAD' }).then((r) => (r.ok ? showApp() : showLogin())).catch(showLogin);
 })();
