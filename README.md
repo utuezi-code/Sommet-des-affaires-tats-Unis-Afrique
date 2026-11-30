@@ -59,7 +59,7 @@ En production (`NODE_ENV=production`), le serveur refuse de démarrer sans `ADMI
 |---|---|
 | `ADMIN_PASSWORD` | Mot de passe de l'espace admin (**obligatoire en production**) |
 | `DATABASE_URL` | Base PostgreSQL (Neon…). Créée automatiquement par l'intégration Neon de Vercel. Sans elle, en local, les inscriptions vont dans un fichier JSON. |
-| `SESSION_SECRET` | Facultatif. Secret des sessions admin (dérivé du mot de passe s'il est absent) |
+| `SESSION_SECRET` | **Conseillé.** Chaîne aléatoire longue qui signe les sessions admin (sinon dérivée du mot de passe) |
 | `PORT` | Port HTTP en local (3000 par défaut) |
 | `DATA_DIR` | Dossier du fichier JSON en local (`./data` par défaut) |
 
@@ -91,6 +91,29 @@ ou, à défaut, un `DATA_DIR` sur un disque persistant, ainsi que `NODE_ENV=prod
 ### Sur le stand
 - Une fois le site en ligne, ouvrez `/admin` → **QR code** (l'adresse publique est préremplie), téléchargez-le et imprimez-le.
 - Gardez `/admin` ouvert sur un poste de l'équipe pour suivre les arrivées en direct.
+
+## Sécurité
+
+- **Admin** : mot de passe comparé en temps constant ; session signée (HMAC-SHA256) de 12 h dans un cookie
+  `HttpOnly`, `Secure`, `SameSite=Strict` (préfixe `__Host-` en HTTPS).
+- **Force brute** : 10 échecs de connexion par IP et par 15 minutes, compteur partagé en base
+  (efficace même avec plusieurs instances Vercel). Une connexion réussie remet le compteur à zéro.
+- **Inscription** : 120 envois par IP / 10 min (le Wi-Fi du stand est partagé), champ piège anti-robot,
+  validation et nettoyage côté serveur (balises HTML supprimées, longueurs limitées).
+- **Données personnelles** : un e-mail déjà inscrit ne renvoie jamais les informations de la fiche existante.
+- **CSRF** : les requêtes qui modifient des données doivent provenir du site lui-même (en-tête `Origin`).
+- **Exports** : les cellules commençant par `=`, `+`, `-` ou `@` sont neutralisées dans le CSV
+  (pas de formule exécutée à l'ouverture dans Excel).
+- **En-têtes** : Content-Security-Policy stricte, HSTS, `X-Frame-Options: DENY`, `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy` ; l'admin n'est pas indexé par les moteurs de recherche.
+- **Diagnostic** : `/api/health` n'indique publiquement que `ok` et la version ; le détail
+  (base, mot de passe, secret) n'apparaît qu'une fois connecté à l'admin.
+
+### Avant le salon
+1. Mot de passe admin long (12 caractères ou plus), partagé uniquement avec l'équipe.
+2. `SESSION_SECRET` défini sur Vercel (par exemple 40 caractères aléatoires), puis **Redeploy**.
+3. Ouvrir `/admin`, puis `/api/health` : tout doit être « configuré » et « connectée ».
+4. Supprimer les inscriptions de test, générer et imprimer le QR code.
 
 ## Ajouter un logo au bandeau défilant
 

@@ -1,7 +1,7 @@
 {
   "name": "stand-civ-sommet-usa-afrique",
   "version": "1.0.0",
-  "description": "Plateforme d enregistrement des visiteurs du stand Côte d Ivoire",
+  "description": "Enregistrement des visiteurs du stand Côte d'Ivoire — Sommet des affaires États-Unis / Afrique",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -26,5 +26,8 @@
   "engines": {
     "node": "22.x"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
 }

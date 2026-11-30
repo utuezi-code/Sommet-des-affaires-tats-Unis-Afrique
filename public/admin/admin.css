@@ -1,6 +1,6 @@
 :root {
   --bg: #f6f7f9; --card: #ffffff; --line: #e4e6ea; --ink: #111318; --muted: #8b909b;
-  --orange: #f77f00; --orange2: #ffb057; --green: #00b36b; --green2: #4cf0a8; --blue: #6c8cff; --danger: #d93f3f;
+  --orange: #f77f00; --danger: #d93f3f;
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --display: var(--font);
 }
 * { box-sizing: border-box; }
@@ -12,8 +12,6 @@ button, input { font: inherit; color: inherit; }
 .bg { position: fixed; inset: 0; z-index: -1; background:
 var(--bg); }
 
-.flag { display: flex; width: 30px; height: 20px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
-.flag i { flex: 1; } .flag i:nth-child(1) { background: var(--orange); } .flag i:nth-child(2) { background: #fff; } .flag i:nth-child(3) { background: #009e60; }
 
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; font-weight: 600; font-size: .9rem; text-decoration: none; color: #fff; transition: transform .15s, box-shadow .2s, background .2s; white-space: nowrap; }
 .btn:active { transform: scale(.97); }
