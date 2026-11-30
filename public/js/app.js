@@ -283,7 +283,7 @@
     const track = $('#logos');
     // deux copies identiques → boucle continue sans saut
     track.innerHTML = `<div class="marquee-set">${one}</div><div class="marquee-set" aria-hidden="true">${one}</div>`;
-    track.style.setProperty('--dur', `${Math.max(20, LOGOS.length * 5)}s`);
+    track.style.setProperty('--dur', `${Math.max(10, Math.round(LOGOS.length * 1.8))}s`);
     $('#partners').hidden = false;
     // équilibre visuel : les logos carrés ou hauts sont un peu agrandis
     $$('img', track).forEach((img) => {
