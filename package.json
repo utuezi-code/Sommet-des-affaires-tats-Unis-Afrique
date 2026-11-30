@@ -1,0 +1,28 @@
+{
+  "name": "stand-civ-sommet-usa-afrique",
+  "version": "1.0.0",
+  "description": "Plateforme d enregistrement des visiteurs du stand Côte d Ivoire",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/utuezi-code/Sommet-des-affaires-tats-Unis-Afrique.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/utuezi-code/Sommet-des-affaires-tats-Unis-Afrique/issues"
+  },
+  "homepage": "https://github.com/utuezi-code/Sommet-des-affaires-tats-Unis-Afrique#readme",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.22.3",
+    "pdfkit": "^0.21.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
