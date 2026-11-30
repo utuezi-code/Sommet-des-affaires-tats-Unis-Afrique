@@ -240,6 +240,14 @@
     track.innerHTML = `<div class="marquee-set">${one}</div><div class="marquee-set" aria-hidden="true">${one}</div>`;
     track.style.setProperty('--dur', `${Math.max(20, LOGOS.length * 5)}s`);
     $('#partners').hidden = false;
+    // équilibre visuel : les logos carrés ou hauts sont un peu agrandis
+    $$('img', track).forEach((img) => {
+      const fit = () => {
+        const ratio = img.naturalWidth / img.naturalHeight || 3;
+        img.style.setProperty('--s', Math.min(1.8, Math.max(1, Math.sqrt(3 / ratio))).toFixed(2));
+      };
+      if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
+    });
   }
 
   go(0);

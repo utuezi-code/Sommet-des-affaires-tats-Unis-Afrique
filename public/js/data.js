@@ -6,9 +6,12 @@ window.CIV_SECTEURS = ["Agriculture & Agro-industrie", "Énergie & Mines", "Num�
 /* Logos qui défilent sur l'écran d'accueil.
    Pour en ajouter un : déposer le fichier dans public/img/logos/ puis ajouter une ligne ci-dessous. */
 window.CIV_LOGOS = [
+  { src: "/img/logos/primature.webp", alt: "Primature de Côte d'Ivoire" },
   { src: "/img/logos/ministere-commerce.webp", alt: "Ministère du Commerce, de l'Industrie et de l'Artisanat" },
   { src: "/img/logos/ministere-plan.webp", alt: "Ministère du Plan et du Développement" },
+  { src: "/img/logos/ministere-transition-numerique.webp", alt: "Ministère de la Transition Numérique et de l'Innovation Technologique" },
   { src: "/img/logos/cepici.webp", alt: "CEPICI — Centre de Promotion des Investissements en Côte d'Ivoire" },
+  { src: "/img/logos/cnp-ppp.webp", alt: "CNP-PPP — Comité National de Pilotage des Partenariats Public-Privé" },
   { src: "/img/logos/cci-cote-divoire.webp", alt: "Chambre de Commerce et d'Industrie de Côte d'Ivoire" },
   { src: "/img/logos/vitib.webp", alt: "VITIB Côte d'Ivoire" },
 ];
