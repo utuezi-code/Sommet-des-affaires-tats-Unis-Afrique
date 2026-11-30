@@ -13,6 +13,7 @@ pour consulter les inscriptions et les exporter en **Excel**, **PDF** ou **CSV**
 - Barre de progression, transitions verticales, touche **Entrée** pour valider, lettres **A, B, C…** pour choisir un secteur, flèches ↑ ↓ pour naviguer.
 - Pays : recherche instantanée (accents facultatifs) ; secteur : liste de choix + « Autre » libre ; la question suivante s'affiche automatiquement après un choix.
 - La question du pays salue le visiteur par son prénom.
+- Les logos des entités participantes défilent en bas de l'écran d'accueil.
 - Un e-mail déjà enregistré n'est pas dupliqué ; si la connexion tombe, l'inscription est gardée sur le téléphone et renvoyée automatiquement.
 
 **Espace admin (`/admin`)**
@@ -72,6 +73,15 @@ L'application est un unique serveur Node.js : elle se déploie sur n'importe que
 ### Sur le stand
 - Une fois le site en ligne, ouvrez `/admin` → **QR code** (l'adresse publique est préremplie), téléchargez-le et imprimez-le.
 - Gardez `/admin` ouvert sur un poste de l'équipe pour suivre les arrivées en direct.
+
+## Ajouter un logo au bandeau défilant
+
+1. Déposez le fichier (PNG, JPG, WebP ou SVG, fond blanc ou transparent, marges rognées) dans `public/img/logos/`.
+2. Ajoutez une ligne dans `public/js/data.js`, liste `CIV_LOGOS` :
+   ```js
+   { src: "/img/logos/mon-logo.png", alt: "Nom complet de l'entité" },
+   ```
+L'ordre de la liste est l'ordre d'affichage ; la vitesse s'adapte au nombre de logos.
 
 ## Structure
 

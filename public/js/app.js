@@ -231,5 +231,16 @@
     go(0);
   });
 
+  /* ============================================ Logos partenaires */
+  const LOGOS = window.CIV_LOGOS || [];
+  if (LOGOS.length) {
+    const one = LOGOS.map((l) => `<img src="${esc(l.src)}" alt="${esc(l.alt)}" title="${esc(l.alt)}" loading="eager" decoding="async" />`).join('');
+    const track = $('#logos');
+    // deux copies identiques → boucle continue sans saut
+    track.innerHTML = `<div class="marquee-set">${one}</div><div class="marquee-set" aria-hidden="true">${one}</div>`;
+    track.style.setProperty('--dur', `${Math.max(20, LOGOS.length * 5)}s`);
+    $('#partners').hidden = false;
+  }
+
   go(0);
 })();
