@@ -3,11 +3,11 @@
    data-i18n-ph="clé" le placeholder, data-i18n-aria="clé" l'aria-label, data-i18n-alt="clé" le texte alternatif. */
 window.CIV_I18N = {
   en: {
-    'meta.title': "Côte d'Ivoire Pavilion · Visitor registration",
+    'meta.title': "Côte d'Ivoire · Visitor registration",
     'brand': "Côte d'Ivoire",
     'arms.alt': "Coat of arms of the Republic of Côte d'Ivoire",
     'welcome.kicker': 'U.S.–Africa Business Summit',
-    'welcome.title': 'Welcome to the <em>Côte d’Ivoire</em> Pavilion',
+    'welcome.title': 'Welcome to <em>Côte d’Ivoire</em>',
     'welcome.lead': 'Mauritius · December 6–9, 2026<br />Leave us your details and let’s stay in touch.',
     'welcome.start': 'Get started',
     'welcome.time': 'Takes about 1 minute',
@@ -39,8 +39,8 @@ window.CIV_I18N = {
     'err.server': 'Something went wrong. Please try again.',
     'done.title': 'Thank you, {name}!',
     'done.again': 'Welcome back, {name}!',
-    'done.text': 'Your registration is confirmed. Welcome to the Côte d’Ivoire Pavilion.',
-    'done.already': 'You were already registered — great to see you again at our pavilion.',
+    'done.text': 'Your registration is confirmed. Welcome to Côte d’Ivoire.',
+    'done.already': 'You were already registered — great to see you again.',
     'done.offline': 'Connection temporarily unavailable: your registration is saved on this device and will be sent automatically.',
     'done.ref': 'Your reference',
     'done.new': 'New registration',
