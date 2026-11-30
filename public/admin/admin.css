@@ -103,3 +103,7 @@ td.date { color: var(--muted); white-space: nowrap; }
 .qr-url { width: 100%; height: 42px; padding: 0 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); margin-bottom: 14px; font-size: .88rem; outline: none; }
 .qr-url:focus { border-color: var(--orange); }
 .modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.arms { width: 92px; height: auto; display: block; margin: 0 auto 4px; }
+.login-card { text-align: center; }
+.arms-sm { height: 38px; width: auto; display: block; flex: none; }

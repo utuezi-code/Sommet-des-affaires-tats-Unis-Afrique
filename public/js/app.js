@@ -23,6 +23,7 @@
     const key = keys[i];
     $('#bar').style.width = key === 'done' ? '100%' : `${(Math.max(0, i - 1) / QUESTIONS) * 100}%`;
     $('#arrows').hidden = key === 'welcome' || key === 'done';
+    document.body.classList.toggle('on-welcome', key === 'welcome');
     $('#upBtn').disabled = i <= 1;
     const f = $('.answer:not([hidden])', slides[i]);
     if (f) f.focus({ preventScroll: true });
